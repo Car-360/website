@@ -1,0 +1,160 @@
+/* Car360 website: same colours as the app (grey, white text, burgundy). */
+:root {
+  --bg: #3a3d42;
+  --surface: #45484e;
+  --surface-high: #51555c;
+  --outline: #5e636b;
+  --accent: #a3283d;
+  --accent-deep: #6e1626;
+  --text: #ffffff;
+  --text-soft: #dce0e5;
+  --text-muted: #b9bec6;
+  --light: #edeef1;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+a { color: #ff8fa2; }
+a:hover { color: #ffffff; }
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.site-header {
+  background: var(--surface);
+  border-bottom: 3px solid var(--accent);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.brand img {
+  display: block;
+  height: 52px;
+  width: auto;
+  background: var(--light);
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+.site-nav {
+  display: flex;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+
+/* Hero (home page) */
+.hero {
+  text-align: center;
+  padding: 48px 0 32px;
+}
+.hero .logo-card {
+  display: inline-block;
+  background: var(--light);
+  border-radius: 20px;
+  padding: 14px 22px;
+  max-width: 100%;
+}
+.hero .logo-card img { display: block; width: 420px; max-width: 100%; height: auto; }
+.badge {
+  display: inline-block;
+  margin-top: 24px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 18px;
+}
+h1, h2, h3 { line-height: 1.35; margin: 1.4em 0 0.5em; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.35rem; color: var(--text); border-inline-start: 4px solid var(--accent); padding-inline-start: 10px; }
+h3 { font-size: 1.1rem; color: var(--text-soft); }
+p, li { color: var(--text-soft); }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 14px;
+  padding: 4px 20px 16px;
+  margin: 20px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.grid li {
+  background: var(--surface-high);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 8px 18px;
+  margin: 4px 0;
+}
+.button:hover { background: var(--accent-deep); color: #fff; }
+
+.contact-list { list-style: none; padding: 0; }
+.contact-list li { margin: 6px 0; }
+.contact-list strong { color: var(--text); }
+.ltr { direction: ltr; unicode-bidi: embed; }
+
+/* Language blocks */
+.lang-switch { text-align: center; margin: 18px 0 0; font-weight: 700; }
+.lang-block + .lang-block {
+  margin-top: 40px;
+  padding-top: 8px;
+  border-top: 2px dashed var(--outline);
+}
+[dir="rtl"] { text-align: right; }
+
+.updated { color: var(--text-muted); font-size: 0.95rem; }
+
+/* Footer */
+.site-footer {
+  margin-top: 48px;
+  background: var(--surface);
+  border-top: 1px solid var(--outline);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding: 18px 0;
+}
+.site-footer p { color: var(--text-muted); margin: 4px 0; }
