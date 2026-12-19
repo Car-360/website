@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Car360 check</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: transparent; }
+    body { display: grid; place-items: center; font: 15px system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <!-- Opened only inside the Car360 app, before an SMS sign-in code is sent
+       (autocare_app/lib/human_check_app.dart). -->
+  <div id="box"></div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const siteKey = params.get('k') || '';
+    const lang = params.get('lang') === 'ar' ? 'ar' : 'en';
+    document.documentElement.lang = lang;
+
+    // Car360Check is the app's own message channel.
+    const tell = (message) => window.Car360Check?.postMessage(message);
+
+    function startCheck() {
+      turnstile.render('#box', {
+        sitekey: siteKey,
+        language: lang,
+        callback: (token) => tell('token:' + token),
+        'error-callback': (code) => { tell('error:' + code); return true; },
+      });
+      tell('ready');
+    }
+
+    if (!window.Car360Check || !/^[0-9A-Za-z_-]{10,60}$/.test(siteKey)) {
+      document.getElementById('box').textContent =
+        'This page is used by the Car360 app. · هذه الصفحة يستخدمها تطبيق Car360.';
+    } else {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.onload = startCheck;
+      script.onerror = () => tell('error:load');
+      document.head.append(script);
+    }
+  </script>
+</body>
+</html>
